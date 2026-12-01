@@ -16,6 +16,24 @@
   <div class="mode-banner" id="modeBanner" hidden></div>
   <main id="app"><p class="muted center">載入中…</p></main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    // 網站載入失敗時，在畫面上說明怎麼辦（並顯示錯誤，方便截圖給負責的人）
+    (function () {
+      var errs = [];
+      function show() {
+        var app = document.getElementById('app');
+        if (!app || !/載入中/.test(app.textContent)) return;
+        app.innerHTML = '<div class="card"><h2>😵 網站沒有順利打開</h2>'
+          + '<ol><li>請先<strong>強制重新整理</strong>：電腦按 Ctrl＋Shift＋R（Mac 按 Cmd＋Shift＋R）；手機請把瀏覽器整個關掉再打開，或用無痕視窗。</li>'
+          + '<li>還是不行的話，換一個瀏覽器（例如 Chrome）試試。</li>'
+          + '<li>都不行，請把這個畫面截圖給負責的人。</li></ol>'
+          + '<p class="muted" style="word-break:break-all">錯誤：' + (errs.join('｜') || '等了 15 秒還沒打開（可能是網路太慢）') + '</p></div>';
+      }
+      window.addEventListener('error', function (e) { errs.push((e.message || '載入失敗') + (e.filename ? '（' + e.filename.split('/').pop() + '）' : '')); setTimeout(show, 3000); }, true);
+      window.addEventListener('unhandledrejection', function (e) { errs.push(String(e.reason && e.reason.message || e.reason)); });
+      setTimeout(show, 15000);
+    })();
+  </script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
