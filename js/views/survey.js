@@ -348,7 +348,7 @@ export async function renderSurvey(root, ctx) {
       const keyInputs = Object.keys(f.keys).map(Number).map((i, n) => {
         const answers = [...new Set(f.rows.map(r => (r[i] || '').trim()).filter(Boolean))].slice(0, 30);
         const listId = `ans-${fi}-${i}`;
-        const inp = el('input', { type: 'text', value: f.keys[i], list: listId, placeholder: '正確答案（簡答題可以留空，讓 AI 判斷）' });
+        const inp = el('input', { type: 'text', value: f.keys[i], list: listId, placeholder: '直接打字輸入正確答案，或從下拉選（簡答題可留空給 AI 判斷）' });
         inp.addEventListener('change', () => { f.keys[i] = inp.value; draw(); });
         const skip = el('input', { type: 'checkbox', checked: !!(f.skip || {})[i] });
         skip.addEventListener('change', () => { f.skip = { ...(f.skip || {}), [i]: skip.checked }; draw(); });
@@ -431,7 +431,8 @@ export async function renderSurvey(root, ctx) {
           el('div', {}, el('label', {}, 'Google 表單自動算的分數'), sel(f.scoreCol, v => { f.scoreCol = v; }, true)),
         ),
         el('details', { open: !anyKey && f.scoreCol < 0 }, el('summary', {}, '✏️ 設定正確答案（選擇題填答案；簡答題可以留空給 AI 判斷）'),
-          el('p', { class: 'muted' }, '可以從下拉選單選學生填過的答案。複選題用分號分開，例如：A;C'),
+          el('p', { class: 'muted' }, '可以直接打字，也可以從下拉選單選。複選題用分號分開，例如：A;C'),
+          el('div', { class: 'notice warn' }, '💡 下拉選單只會列出「學生有選過」的答案（問卷檔案裡沒有選項清單）。如果正確答案沒有人選（例如題目有 3 個選項，學生只選了其中 2 個），請直接打字輸入正確答案。'),
           el('div', { class: 'notice warn' }, '📷 看圖回答的題目：AI 看不到問卷裡的圖片，請一定要填正確答案，不然 AI 可能判錯。'),
           ...keyInputs),
         el('div', { class: 'notice ok' }, '🤖 AI 批改：只會送「S1、S2…」代號和答案給 AI，不會送學生名字。AI 也可能看錯，結果要請老師看過。'),
