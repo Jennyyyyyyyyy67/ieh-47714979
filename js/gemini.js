@@ -36,8 +36,8 @@ function friendlyError(status, bodyText) {
   if (status === 400 && /API key/i.test(msg)) return 'Gemini 鑰匙不正確，請到「設定」重新貼上。';
   if (status === 403) return 'Gemini 鑰匙沒有權限（可能貼錯，或還沒啟用）。請到「設定」檢查。';
   if (status === 404) return `找不到這個模型名稱，請到「設定」按「檢查鑰匙」換一個模型。（${msg}）`;
-  if (status === 429) return '今天（或這一分鐘）的免費次數用完了，請等一下再試。';
-  if (status >= 500) return 'Gemini 那邊暫時忙不過來，請過幾分鐘再試。';
+  if (status === 429) return `今天（或這一分鐘）的免費次數用完了，請等一下再試。${msg ? `（${msg.slice(0, 120)}）` : ''}`;
+  if (status >= 500) return `Gemini 那邊暫時忙不過來，請過幾分鐘再試。（錯誤 ${status}${msg ? `：${msg.slice(0, 120)}` : ''}）`;
   return `Gemini 回覆錯誤（${status}）：${msg}`;
 }
 
@@ -46,20 +46,55 @@ function friendlyError(status, bodyText) {
  * schema：要 Gemini 照這個格式回答（JSON）
  */
 // Google 那邊太擠（5xx）的時候，自動等一下再試，不用老師一直按。
-const RETRY_DELAYS = [2000, 5000, 10000];
+const RETRY_DELAYS = [2000, 5000, 10000, 20000];
 let onRetry = null;
 export function setRetryHandler(fn) { onRetry = fn; }
+// 同一個模型一直忙不過來時，自動換別的模型（不同模型用不同的機器，常常這個擠、那個不擠）
+let onFallback = null;
+export function setFallbackHandler(fn) { onFallback = fn; }
+const MAX_FALLBACKS = 2;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
-export async function callGemini(opts) {
+async function callWithRetry(opts) {
   for (let attempt = 0; ; attempt++) {
     try {
       return await callWithUpgrade(opts);
     } catch (e) {
       if (!e.retryable || attempt >= RETRY_DELAYS.length) throw e;
       if (onRetry) onRetry(attempt + 1, RETRY_DELAYS.length);
-      await sleep(opts.retryDelays?.[attempt] ?? RETRY_DELAYS[attempt]);
+      const delays = (typeof window !== 'undefined' && window.__RETRY_DELAYS__) || RETRY_DELAYS; // __RETRY_DELAYS__ 只給自動測試用
+      await sleep(opts.retryDelays?.[attempt] ?? delays[attempt]);
     }
+  }
+}
+
+/** 其他可以換的模型：這把鑰匙能用的 flash 模型，一般版優先、lite 其次，排除已經試過的 */
+async function fallbackModels(apiKey, tried) {
+  let names;
+  try { names = await listModels(apiKey); } catch { return []; }
+  const ver = n => n.match(/^gemini-([\d.]+)-/)?.[1].split('.').map(Number) || [0];
+  const newer = (a, b) => { const x = ver(a), y = ver(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0); } return 0; };
+  const pool = names.filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n) && !tried.has(n));
+  return [...pool.filter(n => !/lite/.test(n)).sort(newer), ...pool.filter(n => /lite/.test(n)).sort(newer)].slice(0, MAX_FALLBACKS);
+}
+
+export async function callGemini(opts) {
+  try {
+    return await callWithRetry(opts);
+  } catch (e) {
+    // 只有「Google 忙」才換模型；鑰匙錯、額度用完、內容被擋，換模型也沒用
+    if (!(e.retryable && e.status >= 500) || opts.fallback === false || !opts.apiKey) throw e;
+    const tried = new Set([opts.model || DEFAULT_MODEL]);
+    for (const model of await fallbackModels(opts.apiKey, tried)) {
+      tried.add(model);
+      try {
+        const out = await callWithUpgrade({ ...opts, model, upgrade: false });
+        if (onFallback) onFallback(model, opts.model || DEFAULT_MODEL);
+        return out;
+      } catch (e2) { if (!e2.retryable) throw e2; }
+    }
+    e.message += ` 已經自動試過其他模型（${[...tried].slice(1).join('、') || '沒有可換的'}），也一樣忙。`;
+    throw e;
   }
 }
 

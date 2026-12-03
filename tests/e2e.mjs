@@ -1175,6 +1175,39 @@ await step('Gemini 忙不過來（503）：自動重試，最後成功，老師�
   await page.unroute('https://generativelanguage.googleapis.com/**', handler);
 });
 
+await step('Gemini 一直忙：同一個模型重試完還是 503 → 自動換別的模型完成；全部都忙時，錯誤訊息附上 Google 說的原因', async () => {
+  await page.evaluate(() => { window.__RETRY_DELAYS__ = [20, 20, 20, 20]; });
+  const tried = [];
+  let allBusy = false;
+  const handler = async route => {
+    const req = route.request();
+    const m = req.url().match(/models\/([^:/?]+):generateContent/);
+    if (req.method() === 'POST' && m) {
+      tried.push(m[1]);
+      if (m[1] === 'gemini-3.8-flash' || allBusy) return route.fulfill({ status: 503, json: { error: { code: 503, message: 'The model is overloaded. Please try again later.' } } });
+    }
+    return route.fallback();
+  };
+  await page.route('https://generativelanguage.googleapis.com/**', handler);
+  await page.click('.tabs >> text=⛪ 週會');
+  await page.fill('textarea[placeholder*="逐字稿"]', '今天我們要談感謝與尊重。'.repeat(10));
+  await page.click('text=✨ 整理成家長信');
+  for (let i = 0; i < 150 && (!tried.length || await page.locator('.spinner').count()); i++) await page.waitForTimeout(100);
+  await page.waitForSelector('text=💌 週會家長信', { timeout: 20000 });
+  // 週會信太長會自動再精簡一次（又是一輪），所以只看第一輪：原本的模型 1 次＋重試 4 次，然後換模型
+  assert.deepEqual(tried.slice(0, 6), [...Array(5).fill('gemini-3.8-flash'), 'gemini-3.5-flash'], `實際：${tried}`);
+  // 全部都忙
+  allBusy = true; tried.length = 0;
+  await page.click('text=✨ 整理成家長信');
+  await page.waitForSelector('text=已經自動試過其他模型', { timeout: 20000 });
+  for (let i = 0; i < 100 && await page.locator('.spinner').count(); i++) await page.waitForTimeout(100);
+  const t = await page.textContent('main');
+  assert.ok(t.includes('錯誤 503：The model is overloaded'), '要附上 Google 說的原因：' + t.slice(-300));
+  assert.ok(new Set(tried).size >= 2, `有換模型：${[...new Set(tried)]}`);
+  await page.unroute('https://generativelanguage.googleapis.com/**', handler);
+  await page.evaluate(() => { delete window.__RETRY_DELAYS__; });
+});
+
 await step('不同老師的資料分開', async () => {
   await page.click('text=登出');
   await page.fill('input[autocomplete=username]', 'teacherB@example.com');
