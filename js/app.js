@@ -88,7 +88,7 @@ function renderAuth() {
   };
   app.replaceChildren(el('div', { class: 'card auth' },
     el('h1', {}, '老師登入'),
-    el('p', { class: 'muted' }, '全校老師共用同一組帳號密碼。登入後再選今天要做的工作。'),
+    el('p', { class: 'muted' }, '輸入負責的老師給你的帳號密碼。登入後再選今天要做的工作。每個帳號的資料和 Gemini 鑰匙都是分開的。'),
     el('label', {}, '帳號'), user,
     el('label', {}, '密碼'), pw,
     msg,
@@ -96,7 +96,7 @@ function renderAuth() {
       el('button', { class: 'btn primary', onclick: () => busy(() => ctx.store.signIn(toLoginEmail(user.value), pw.value)) }, '登入'),
     ),
     el('details', {}, el('summary', {}, '第一次使用、或忘記密碼？'),
-      el('p', { class: 'muted' }, '帳號只要建立一次，由負責的老師處理就好。其他老師直接登入，不用註冊。忘記密碼請找負責的老師。'),
+      el('p', { class: 'muted' }, '帳號由負責的老師開好給你，不用自己註冊。第一次登入後，請到「⚙️ 設定」貼上你自己的 Gemini 鑰匙。忘記密碼請找負責的老師。'),
       el('div', { class: 'btns' }, el('button', { class: 'btn small', onclick: () => busy(() => ctx.store.signUp(toLoginEmail(user.value), pw.value)) }, '建立這個帳號（只有第一次）')),
     ),
   ));

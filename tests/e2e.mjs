@@ -1218,6 +1218,13 @@ await step('不同老師的資料分開', async () => {
   await page.click('.tabs >> text=🗂️ 紀錄');
   await page.waitForSelector('text=🚌 踏查（0）');
   assert.ok(!(await page.isVisible('.tabs >> text=學習主題庫')), '學習主題庫已移除');
+  // 另一位老師：看不到老師 A 的 Gemini 鑰匙和郵差設定，要貼自己的
+  await page.click('.tabs >> text=⚙️ 設定');
+  assert.equal(await page.inputValue('input[placeholder*="Google AI Studio"]'), '', '不能看到別人的 Gemini 鑰匙');
+  assert.equal(await page.inputValue('input[placeholder*="script.google.com"]'), '', '不能看到別人的郵差網址');
+  await page.fill('input[placeholder*="Google AI Studio"]', 'teacher-B-own-key');
+  await page.click('text=💾 儲存設定');
+  await page.waitForSelector('text=設定已儲存');
   await page.click('text=登出');
   await page.fill('input[autocomplete=username]', 'teacherA@example.com');
   await page.fill('input[type=password]', 'wrongpass');
