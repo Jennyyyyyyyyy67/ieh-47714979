@@ -1201,7 +1201,7 @@ await step('Gemini 一直忙：同一個模型重試完還是 503 → 自動換�
   for (let i = 0; i < 150 && (!tried.length || await page.locator('.spinner').count()); i++) await page.waitForTimeout(100);
   await page.waitForSelector('text=💌 週會家長信', { timeout: 20000 });
   // 週會信太長會自動再精簡一次（又是一輪），所以只看第一輪：原本的模型 1 次＋重試 4 次，然後換模型
-  assert.deepEqual(tried.slice(0, 6), [...Array(5).fill('gemini-3.8-flash'), 'gemini-3.5-flash'], `實際：${tried}`);
+  assert.deepEqual(tried.slice(0, 6), [...Array(5).fill('gemini-3.8-flash'), 'gemini-3.8-flash-lite'], `先換比較不擠的 lite。實際：${tried}`);
   // 全部都忙
   allBusy = true; tried.length = 0;
   await page.click('text=✨ 整理成家長信');

@@ -52,7 +52,7 @@ export function setRetryHandler(fn) { onRetry = fn; }
 // 同一個模型一直忙不過來時，自動換別的模型（不同模型用不同的機器，常常這個擠、那個不擠）
 let onFallback = null;
 export function setFallbackHandler(fn) { onFallback = fn; }
-const MAX_FALLBACKS = 2;
+const MAX_FALLBACKS = 3;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 async function callWithRetry(opts) {
@@ -68,14 +68,19 @@ async function callWithRetry(opts) {
   }
 }
 
-/** 其他可以換的模型：這把鑰匙能用的 flash 模型，一般版優先、lite 其次，排除已經試過的 */
+/** 其他可以換的模型：這把鑰匙能用的 flash 模型（lite 和一般版輪流），排除已經試過的 */
 async function fallbackModels(apiKey, tried) {
   let names;
   try { names = await listModels(apiKey); } catch { return []; }
   const ver = n => n.match(/^gemini-([\d.]+)-/)?.[1].split('.').map(Number) || [0];
   const newer = (a, b) => { const x = ver(a), y = ver(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0); } return 0; };
   const pool = names.filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n) && !tried.has(n));
-  return [...pool.filter(n => !/lite/.test(n)).sort(newer), ...pool.filter(n => /lite/.test(n)).sort(newer)].slice(0, MAX_FALLBACKS);
+  // 大家都擠在一般版，lite（輕量版）通常比較不擠：lite 和一般版輪流試，lite 先
+  const lite = pool.filter(n => /lite/.test(n)).sort(newer);
+  const plain = pool.filter(n => !/lite/.test(n)).sort(newer);
+  const order = [];
+  for (let i = 0; i < Math.max(lite.length, plain.length); i++) { if (lite[i]) order.push(lite[i]); if (plain[i]) order.push(plain[i]); }
+  return order.slice(0, MAX_FALLBACKS);
 }
 
 export async function callGemini(opts) {
