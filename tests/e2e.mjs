@@ -1336,6 +1336,21 @@ await step('手機畫面：沒有左右捲動', async () => {
   }
 });
 
+await step('淺色／深色：按右上角按鈕切換，重新整理還記得', async () => {
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const before = await bg();
+  const label1 = await page.textContent('#themeBtn');
+  await page.click('#themeBtn');
+  const after = await bg();
+  assert.notEqual(after, before, '背景顏色要變');
+  assert.notEqual(await page.textContent('#themeBtn'), label1, '按鈕文字要變');
+  await page.reload();
+  await page.waitForSelector('#themeBtn');
+  assert.equal(await bg(), after, '重新整理後還是剛剛選的');
+  await page.click('#themeBtn');
+  assert.equal(await bg(), before, '再按一次切回來');
+});
+
 await step('沒有 JavaScript 錯誤', async () => {
   assert.deepEqual(pageErrors, []);
 });

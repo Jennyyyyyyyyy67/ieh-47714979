@@ -16,13 +16,23 @@
   --radius: 12px;
   --shadow: 0 1px 3px rgba(0,0,0,.06);
 }
+/* 深色：跟著手機／電腦設定；也可以用右上角的按鈕自己切換（data-theme） */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141816; --card: #1d2320; --text: #e7ece9; --muted: #a2ada6; --line: #333c37;
     --primary: #4cc28f; --primary-ink: #0d1f17; --primary-soft: #1f3a2e;
     --warn: #f0b35a; --warn-soft: #3a2c14; --danger: #ff8a80; --danger-soft: #3d1f1c;
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #141816; --card: #1d2320; --text: #e7ece9; --muted: #a2ada6; --line: #333c37;
+  --primary: #4cc28f; --primary-ink: #0d1f17; --primary-soft: #1f3a2e;
+  --warn: #f0b35a; --warn-soft: #3a2c14; --danger: #ff8a80; --danger-soft: #3d1f1c;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+.theme-btn { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -162,3 +172,6 @@ button.mark:hover { border-color: var(--primary); }
 .tabs a.ext { flex: 0 0 auto; padding: 8px 12px; border-radius: 10px; color: var(--muted); text-decoration: none; white-space: nowrap; font-size: 15px; }
 .tabs a.ext:hover { color: var(--primary); }
 a.role-card { text-decoration: none; }
+
+.brand { min-width: 0; }
+@media (max-width: 560px) { .theme-btn .txt { display: none; } .theme-btn { padding: 2px 8px; } }
