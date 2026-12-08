@@ -685,7 +685,13 @@ await step('問卷檢查：找出未交、遲交、重複、打錯字，並批�
   await page.click('text=設定正確答案');
   await page.fill('input[placeholder*="正確答案"] >> nth=0', '中國圖書分類法');
   await page.press('input[placeholder*="正確答案"] >> nth=0', 'Tab');
+  // 填完一題不會馬上批改、也不會收起來，還可以繼續填下一題
+  assert.ok(await page.isVisible('input[placeholder*="正確答案"] >> nth=1'), '填完第 1 題，第 2 題還看得到');
+  assert.ok(await page.isVisible('text=答案改過了，還沒批改'));
+  assert.ok(!(await page.isVisible('td:has-text("批改：0/1")')), '還沒按按鈕，不能先批改');
+  await page.click('button:has-text("答案填好了，開始批改")');
   await page.waitForSelector('td:has-text("批改：0/1")');
+  assert.ok(await page.isVisible('input[placeholder*="正確答案"] >> nth=0'), '批改後，設定答案那一區還是打開的');
   await page.waitForSelector('text=2/3（67%）');
   const dump = await page.evaluate(() => JSON.stringify(localStorage));
   assert.ok(!dump.includes('林大同') && !dump.includes('陳小華'), '名單不能被儲存');
@@ -1204,6 +1210,48 @@ await step('Gemini 一直忙：同一個模型重試完還是 503 → 自動換�
   const t = await page.textContent('main');
   assert.ok(t.includes('錯誤 503：The model is overloaded'), '要附上 Google 說的原因：' + t.slice(-300));
   assert.ok(new Set(tried).size >= 2, `有換模型：${[...new Set(tried)]}`);
+  await page.unroute('https://generativelanguage.googleapis.com/**', handler);
+  await page.evaluate(() => { delete window.__RETRY_DELAYS__; });
+});
+
+await step('AI 看照片一直失敗：可以「先跳過看照片」直接寫文案；勾快速模式時，看照片也用快速模型', async () => {
+  await page.evaluate(() => { window.__RETRY_DELAYS__ = [10, 10, 10, 10]; });
+  const photoModels = [];
+  const handler = async route => {
+    const req = route.request();
+    if (req.method() === 'POST') {
+      const body = JSON.parse(req.postData() || '{}');
+      const text = body.contents?.[0]?.parts?.find(p => p.text)?.text || '';
+      if (text.includes('逐張看照片')) {
+        photoModels.push((req.url().match(/models\/([^:]+):/) || [])[1]);
+        return route.fulfill({ status: 503, json: { error: { code: 503, message: 'The model is overloaded.' } } });
+      }
+    }
+    return route.fallback();
+  };
+  await page.route('https://generativelanguage.googleapis.com/**', handler);
+  await page.click('.tabs >> text=🚌 踏查');
+  await page.click('text=🆕 開始新的一次');
+  await page.fill('input[placeholder*="高雄市立圖書館"]', '測試跳過的地方');
+  await page.fill('textarea[placeholder*="行程表、學習單的文字"]', '13:30 從青埔出發\n14:00 參觀\n16:00 回到青埔');
+  // 先勾快速模式
+  const fast = page.locator('label:has-text("快速模式") input');
+  if (!(await fast.isChecked())) await fast.check();
+  await page.check('text=我確認：要上傳的照片裡');
+  await page.setInputFiles('input[type=file][accept="image/*"]', { name: 'x.jpg', mimeType: 'image/jpeg', buffer: await makeJpeg(page, 800, 600, '#468') });
+  await page.waitForSelector('.photo');
+  assert.ok(await page.isDisabled('button:has-text("✨ 產生文案")'), '還沒看照片，不能產生');
+  await page.click('text=🔍 請 AI 看照片');
+  await page.waitForSelector('button:has-text("先跳過看照片")', { timeout: 20000 });
+  assert.equal(photoModels[0], 'gemini-3.8-flash-lite', `快速模式：看照片先用快速模型（實際：${photoModels}）`);
+  await page.click('button:has-text("先跳過看照片")');
+  await page.waitForSelector('text=已跳過');
+  assert.ok(await page.isEnabled('button:has-text("✨ 產生文案")'), '跳過後可以產生文案');
+  const before = geminiCalls.length;
+  await page.click('button:has-text("✨ 產生文案")');
+  await page.waitForSelector('text=文案完成', { timeout: 20000 });
+  assert.ok(geminiCalls.slice(before).some(c => c.text.includes('（沒有照片）')), '跳過時，文案不寫照片內容');
+  await fast.uncheck();
   await page.unroute('https://generativelanguage.googleapis.com/**', handler);
   await page.evaluate(() => { delete window.__RETRY_DELAYS__; });
 });

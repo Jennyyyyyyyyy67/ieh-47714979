@@ -27,6 +27,7 @@ function newState() {
     survey: { g12: '', g38: '', smallRange: '1-3', bigRange: '4-6' }, // g12＝小小孩連結、g38＝大孩子連結
     photoNotes: [],        // [{seen, highlights, uncertain, privacy}]
     notesConfirmed: false,
+    skipPhotoAI: false,    // AI 看照片一直失敗時，老師可以先跳過，直接寫文案
     outputs: { line: true, survey: true, fb: true, ig: true, record: true, lineQuestions: false },
     result: null,
     texts: {},
@@ -198,7 +199,7 @@ export async function renderTrip(root, ctx) {
     photoGrid.replaceChildren(...S.photos.map((p, i) => el('div', { class: 'photo' },
       el('img', { src: p.dataUrl, alt: `照片 ${i + 1}` }),
       el('button', { class: 'x', title: '移除這張', 'aria-label': `移除照片 ${i + 1}`, onclick: () => {
-        S.photos.splice(i, 1); S.photoNotes = []; S.notesConfirmed = false; drawPhotos(); drawReview(); updateLocks();
+        S.photos.splice(i, 1); S.photoNotes = []; S.notesConfirmed = false; S.skipPhotoAI = false; drawPhotos(); drawReview(); updateLocks();
       } }, '✕'),
       el('div', { class: 'meta' }, `照片 ${i + 1}｜${formatBytes(p.originalBytes)} → ${formatBytes(p.bytes)}`),
     )));
@@ -212,7 +213,7 @@ export async function renderTrip(root, ctx) {
       catch (e) { toast(e.message); }
     }
     photoInput.value = '';
-    S.photoNotes = []; S.notesConfirmed = false;
+    S.photoNotes = []; S.notesConfirmed = false; S.skipPhotoAI = false;
     drawPhotos(); drawReview(); updateLocks();
   });
 
@@ -230,7 +231,15 @@ export async function renderTrip(root, ctx) {
     try {
       const parts = photoPrompt({ trip: { ...S, photoCount: S.photos.length }, docParts: docParts() });
       S.photos.forEach((p, i) => { parts.push({ text: `照片 ${i + 1}：` }, { inline_data: { mime_type: p.mimeType, data: p.base64 } }); });
-      const res = await callGemini({ apiKey: settings.geminiKey, model: settings.model || DEFAULT_MODEL, parts, schema: PHOTO_SCHEMA, temperature: 0.2 });
+      const normalModel = settings.model || DEFAULT_MODEL;
+      const opts = { apiKey: settings.geminiKey, parts, schema: PHOTO_SCHEMA, temperature: 0.2 };
+      let res;
+      // 勾了「⚡ 快速模式」：看照片也用比較快、比較不擠的 lite 模型；找不到（404）就用一般模型
+      if (settings.preferFast) {
+        try { res = await callGemini({ ...opts, model: settings.fastModel || guessFastModel(normalModel), upgrade: false }); }
+        catch (e) { if (e.status !== 404) throw e; }
+      }
+      if (!res) res = await callGemini({ ...opts, model: normalModel });
       const byIndex = new Map((res.photos || []).map(p => [Number(p.index), p]));
       S.photoNotes = S.photos.map((_, i) => {
         const p = byIndex.get(i + 1) || {};
@@ -242,8 +251,21 @@ export async function renderTrip(root, ctx) {
         };
       });
       S.notesConfirmed = false;
+      S.skipPhotoAI = false;
       confirmCb.checked = false;
-    } catch (e) { toast(e.message); reviewBox.prepend(el('div', { class: 'notice danger' }, e.message)); done(); return; }
+    } catch (e) {
+      toast(e.message);
+      // 看照片一直失敗時，不要整個卡住：可以先跳過，只用行程表寫文案
+      const skipBtn = el('button', { class: 'btn' }, '⏭️ 先跳過看照片，直接寫文案');
+      skipBtn.addEventListener('click', () => {
+        S.skipPhotoAI = true; updateLocks();
+        skipBtn.replaceWith(el('span', { class: 'muted' }, '✅ 已跳過：文案只會用行程表的內容，不會寫到照片裡的畫面。可以到第 5 步產生文案了。'));
+      });
+      reviewBox.prepend(el('div', { class: 'notice danger' }, e.message,
+        el('div', { class: 'btns' }, skipBtn),
+        el('p', { class: 'muted' }, '💡 也可以等幾分鐘再按一次「請 AI 看照片」，或到第 5 步勾「⚡ 快速模式」後再試（看照片也會改用快速模型）。')));
+      done(); return;
+    }
     done();
     drawReview(); updateLocks();
   });
@@ -345,12 +367,12 @@ export async function renderTrip(root, ctx) {
     S.place = f.place.value.trim();
     if (!S.place) { genMsg.replaceChildren(el('div', { class: 'notice danger' }, '請先填「地點」')); return; }
     if (!S.scheduleText.trim() && !S.docs.length) { genMsg.replaceChildren(el('div', { class: 'notice danger' }, '請先貼上行程表／學習單（或上傳檔案）。事實要以它為準。')); return; }
-    if (S.photos.length && !S.notesConfirmed) { genMsg.replaceChildren(el('div', { class: 'notice danger' }, '請先在第 3 步核對照片描述並打勾。')); return; }
+    if (S.photos.length && !S.notesConfirmed && !S.skipPhotoAI) { genMsg.replaceChildren(el('div', { class: 'notice danger' }, '請先在第 3 步核對照片描述並打勾。')); return; }
     if (!Object.entries(S.outputs).some(([k, v]) => k !== 'lineQuestions' && v)) { genMsg.replaceChildren(el('div', { class: 'notice danger' }, '請至少勾一種版本')); return; }
     genMsg.replaceChildren();
     const done = spinnerButton(genBtn, 'AI 正在寫文案…');
     try {
-      const photoNotes = S.photoNotes.map((n, i) => `照片${i + 1}：${n.seen}${n.highlights ? `（亮點：${n.highlights}）` : ''}${n.uncertain && n.uncertain !== '無' ? `［不確定：${n.uncertain}］` : ''}`).join('\n');
+      const photoNotes = S.skipPhotoAI && !S.notesConfirmed ? '' : S.photoNotes.map((n, i) => `照片${i + 1}：${n.seen}${n.highlights ? `（亮點：${n.highlights}）` : ''}${n.uncertain && n.uncertain !== '無' ? `［不確定：${n.uncertain}］` : ''}`).join('\n');
       // 每一種文案同時請 AI 寫，比一次寫完快；其中一種失敗，其他的還是保留
       const groups = tripGroups(S.outputs);
       const normalModel = settings.model || DEFAULT_MODEL;
@@ -446,7 +468,7 @@ export async function renderTrip(root, ctx) {
   const step6Card = el('div', { class: 'card' });
   function updateLocks() {
     analyzeBtn.disabled = !S.photos.length;
-    const canGen = !S.photos.length || S.notesConfirmed;
+    const canGen = !S.photos.length || S.notesConfirmed || S.skipPhotoAI;
     genBtn.disabled = !canGen;
     genBtn.title = canGen ? '' : '請先核對照片描述';
   }
