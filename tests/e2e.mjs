@@ -1165,6 +1165,25 @@ await step('匯入地點檔案：PDF、壓縮檔（Word、PPT、文字檔）、�
   await page.fill('input[placeholder*="打地點名稱"]', '');
 });
 
+await step('一鍵放入學校歷年地點：126 個，按兩次不重複，老師改過的不會被蓋掉', async () => {
+  await page.click('.tabs >> text=📍 踏查地點');
+  const count = async () => Number((await page.textContent('main')).match(/共 (\d+) 個地點/)[1]);
+  const before = await count();
+  await page.click('button:has-text("一鍵放入學校歷年地點")');
+  await page.waitForSelector('text=放好了：新增');
+  const msg = await page.textContent('text=放好了：新增');
+  const [, added, merged] = msg.match(/新增 (\d+) 個地點、更新 (\d+) 個/).map(Number);
+  assert.equal(added + merged, 126, msg);
+  assert.equal(await count(), before + added);
+  await page.fill('input[placeholder*="打地點名稱"]', '珍芳烏魚子');
+  const c = await page.textContent('.topic');
+  assert.ok(c.includes('去過') && c.includes('🚌 專車'), c);
+  await page.fill('input[placeholder*="打地點名稱"]', '');
+  await page.click('button:has-text("一鍵放入學校歷年地點")');
+  await page.waitForSelector('text=新增 0 個地點、更新 126 個');
+  assert.equal(await count(), before + added, '按兩次不會多出來');
+});
+
 await step('Gemini 忙不過來（503）：自動重試，最後成功，老師不用重按', async () => {
   let fails = 0;
   const handler = async route => {

@@ -266,6 +266,26 @@ export async function renderPlaces(root, ctx) {
     if (aiItems.length) drawAiStep(aiItems);
   });
 
+  /** 一鍵放入學校歷年的踏查地點（從老師給的歷年行程表和 Word 整理好的，放在網站的 data/places-seed.json） */
+  const seedBtn = el('button', { class: 'btn' }, '📚 一鍵放入學校歷年地點（126 個）');
+  seedBtn.addEventListener('click', async () => {
+    const done = spinnerButton(seedBtn, '放入中…');
+    try {
+      const res = await fetch('data/places-seed.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('讀不到內建的地點資料，請重新整理再試一次。');
+      const seed = await res.json();
+      // 已經在地點庫裡的：只合併去過的日期、補空白的欄位，老師改過的資料不會被蓋掉
+      const r = await mergeRows(seed.places, { overwrite: false });
+      importMsg.replaceChildren(el('div', { class: 'notice ok' },
+        `✅ 放好了：新增 ${r.added} 個地點、更新 ${r.merged} 個（日期已合併，不會重複）。`,
+        el('div', {}, '標「請確認室內／室外」或備註寫「需要確認」的，是當初整理時推算的，請有空時到地點卡片按「修改」確認。'),
+        el('div', {}, '接下來可以到下面按「🗓️ 自動排 10 週」。')));
+      toast('歷年地點放好了');
+      drawList(); drawPlan();
+    } catch (e) { importMsg.replaceChildren(el('div', { class: 'notice danger' }, e.message)); }
+    done();
+  });
+
   /** 第 2 步：給老師看要送給 AI 的內容（已遮個資），勾同意才送 */
   function drawAiStep(items) {
     const roster = currentRosterNames(ctx.settings);
@@ -514,7 +534,8 @@ export async function renderPlaces(root, ctx) {
       el('ul', { class: 'muted' },
         el('li', {}, '📗 照範本的 Excel（有「地點名稱」欄）：直接匯入。有「本季行程」工作表的話，也會一起匯入 10 週計畫。'),
         el('li', {}, '🤖 其他檔案：先在你的電腦上讀出文字、遮掉個資，再請 AI 找出地點和日期。AI 找到的會先給你看過，勾選後才匯入。')),
-      el('div', { class: 'btns', style: 'margin-top:0' }, el('button', { class: 'btn primary', onclick: () => importInput.click() }, '📂 選擇檔案'), importInput),
+      el('div', { class: 'btns', style: 'margin-top:0' }, el('button', { class: 'btn primary', onclick: () => importInput.click() }, '📂 選擇檔案'), seedBtn, importInput),
+      el('p', { class: 'muted' }, '📚 學校歷年地點：從歷年行程表和「可參考地點」Word 整理好的 126 個地點和去過的日期，按一下就放進來；按兩次也不會重複。'),
       importMsg, aiBox),
     el('div', { class: 'card' },
       el('h2', {}, '📋 一次貼上很多個'),

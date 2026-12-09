@@ -1,0 +1,1712 @@
+{
+"version": 1,
+"updated": "2026-12-09",
+"places": [
+{
+"name": "HITFM 電台 (南部聯播網)",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "高雄市區 (專車約 20 分)",
+"desc": "參訪專業廣播錄音室、了解混音器材與節目播送流程",
+"note": "需要確認：有些日期是推算的：2019-06-25",
+"visits": [
+"2019-06-25"
+],
+"needsType": false
+},
+{
+"name": "IKEA 宜家家居",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術/生涯探索",
+"access": "紅線 獅甲站 (步行 5 分)",
+"desc": "大型全室內家具賣場，居家空間美學與生活設計",
+"note": "需要確認：有些日期是推算的：2020-05-19",
+"visits": [
+"2020-05-19"
+],
+"needsType": false
+},
+{
+"name": "中央公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 中央公園站 (1號出口即達)",
+"desc": "戶外景觀瀑布、生態池與高大林蔭步道",
+"visits": [
+"2021-11-23",
+"2021-11-30",
+"2023-03-07",
+"2023-03-28"
+],
+"needsType": false
+},
+{
+"name": "中油高雄煉油廠環教園區",
+"type": "mixed",
+"transport": "捷運",
+"season": "winter",
+"theme": "自然科學、能源與環境",
+"access": "紅線 油廠國小站 (步行 5-8 分)",
+"desc": "舊油廠聚落文史步道與生態水池，戶外解說步行多",
+"note": "需要確認：有些日期是推算的：2019-09-03",
+"visits": [
+"2019-07-02",
+"2019-09-03",
+"2023-11-28",
+"2023-12-05"
+],
+"needsType": false
+},
+{
+"name": "中都唐榮磚窯廠",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "輕軌 鼓山星泉 / 中都站 (步行8分)",
+"desc": "百年紅磚窯古蹟與戶外高聳煙囪，秋冬無盛夏暴曬",
+"visits": [
+"2022-05-31",
+"2022-06-28",
+"2022-09-06",
+"2022-09-27"
+],
+"needsType": false
+},
+{
+"name": "中都濕地公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "輕軌 內惟藝術中心 (步行 10-12 分)",
+"desc": "戶外紅樹林水域、漂流木吊橋與濕地步道走動",
+"visits": [
+"2021-03-02"
+],
+"needsType": false
+},
+{
+"name": "六龜山城計畫",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "社會服務 / 生態環境",
+"access": "高雄六龜山區 (專車約 65 分)",
+"desc": "偏鄉社區創生踏查、荖濃溪山林自然生態與地質探索",
+"visits": [],
+"needsType": false
+},
+{
+"name": "再見捌捌陸-眷村文化園區 / 海軍館",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "高雄左營區 (專車約 15 分)",
+"desc": "左營將軍眷舍群漫步，戶外大庭院與海軍眷村記憶踏查",
+"note": "需要確認：有些日期是推算的：2020-01-07",
+"visits": [
+"2020-01-07"
+],
+"needsType": false
+},
+{
+"name": "凹子底森林公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 凹子底站 (4號出口直達)",
+"desc": "大草坪與生態水池，秋冬季節可欣賞落羽松變色",
+"visits": [
+"2023-03-21",
+"2023-04-11"
+],
+"needsType": false
+},
+{
+"name": "前鎮區漁業文化館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄前鎮漁港 (專車約 25 分)",
+"desc": "遠洋漁業發展史、船艙模型與捕撈器具室內展覽",
+"visits": [],
+"needsType": false
+},
+{
+"name": "創價美術館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "高雄楠梓區 (專車約 12 分)",
+"desc": "高品質現代藝術展館，展區氣候恆溫，環境寧靜典雅",
+"visits": [
+"2023-09-05",
+"2023-10-10",
+"2024-01-02",
+"2024-01-09",
+"2025-11-25",
+"2026-06-16"
+],
+"needsType": false
+},
+{
+"name": "原生植物園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 生態園區站 (步行 8-10 分)",
+"desc": "台灣原生低海拔植物林相，秋冬微風漫步導覽",
+"visits": [
+"2021-12-28",
+"2022-01-11"
+],
+"needsType": false
+},
+{
+"name": "台南十鼓文創園區 (室內劇場)",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "台南仁德區 (專車約 35 分)",
+"desc": "糖廠百年舊倉庫改造室內劇場，欣賞震撼擊樂定目劇",
+"visits": [],
+"needsType": false
+},
+{
+"name": "台南左鎮化石園區",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "台南左鎮區 (專車約 50 分)",
+"desc": "古生物化石主題館，結合山區地質戶外踏查路線",
+"visits": [],
+"needsType": false
+},
+{
+"name": "台南走馬瀨農場",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "台南大內區 (專車約 55 分)",
+"desc": "廣闊大草原運動場與農牧體驗，秋冬適合露營與闖關",
+"visits": [],
+"needsType": false
+},
+{
+"name": "台南頑皮世界野生動物園",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "台南學甲區 (專車約 50 分)",
+"desc": "半開放式動物園，戶外走動多，秋冬涼季動物活力高",
+"visits": [],
+"needsType": false
+},
+{
+"name": "台塑王氏昆仲公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "紅線 獅甲站 (步行 3 分)",
+"desc": "石化工業老廠房轉型，戶外老樹綠蔭與文創商鋪",
+"visits": [
+"2023-08-29",
+"2023-09-12",
+"2025-10-07"
+],
+"needsType": false
+},
+{
+"name": "台灣螺絲博物館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄岡山區 (專車約 18 分)",
+"desc": "全台扣件重鎮岡山歷史，三層樓全室內現代化展覽",
+"note": "需要確認：有些日期是推算的：2019-09-24",
+"visits": [
+"2019-09-24"
+],
+"needsType": false
+},
+{
+"name": "台灣銀行 (市區各分行)",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "橘線 市議會站等鄰近站點",
+"desc": "鄰近捷運，短時間金融貨幣與信用制度教育",
+"visits": [
+"2018-12-18"
+],
+"needsType": false
+},
+{
+"name": "哈瑪星台灣鐵道館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "輕軌 駁二蓬萊站 (步行 2 分)",
+"desc": "駁二室內倉庫大型動態火車模型展，舒適涼爽",
+"visits": [],
+"needsType": false
+},
+{
+"name": "嘉義大學昆蟲館",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "嘉義市東區 (專車約 75 分)",
+"desc": "球體蝴蝶溫室花園，秋冬參觀不悶熱，昆蟲標本豐富",
+"note": "需要確認：有些日期是推算的：2021-06-15",
+"visits": [
+"2021-06-15",
+"2022-10-28"
+],
+"needsType": false
+},
+{
+"name": "國家運動訓練中心 / 世運主場館",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "法治、公民與政府機構",
+"access": "紅線 世運站 (步行 5 分)",
+"desc": "大腹地戶外體育園區與宏偉綠建築，秋冬散步涼爽",
+"visits": [
+"2019-07-02",
+"2023-03-21",
+"2023-04-11",
+"2023-09-26",
+"2023-10-17",
+"2026-03-17"
+],
+"needsType": false
+},
+{
+"name": "國立故宮博物院南部院區",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "嘉義縣太保市 (專車約 70 分)",
+"desc": "國際級大型全空調文物展館，夏日高質感深度文化之旅",
+"note": "需要確認：有些日期是推算的：2021-06-15",
+"visits": [
+"2021-06-15"
+],
+"needsType": false
+},
+{
+"name": "國立海洋生物博物館",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "屏東車城鄉 (專車約 90 分)",
+"desc": "戶外潮間帶探索結合企鵝珊瑚館，涼季戶外步行體能負荷適中",
+"visits": [
+"2020-12-22"
+],
+"needsType": false
+},
+{
+"name": "國立科學工藝博物館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "自然科學、能源與環境",
+"access": "輕軌 科工館站 (步行 5 分)",
+"desc": "大型室內科普體驗館，避暑與探究實作首選",
+"visits": [
+"2018-09-04",
+"2021-11-23",
+"2021-11-30",
+"2022-08-30",
+"2026-07-17"
+],
+"needsType": false
+},
+{
+"name": "壽山動物園 / 獼猴共存推廣",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "高雄壽山 (專車約 25 分)",
+"desc": "戶外山坡爬梯走動多，秋冬微風健行認識獼猴生態",
+"visits": [
+"2018-10-09",
+"2023-06-20"
+],
+"needsType": false
+},
+{
+"name": "大東文化藝術中心",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "橘線 大東站 (2號出口即達)",
+"desc": "出站即達藝術展覽館與藝術圖書館室內空間",
+"visits": [],
+"needsType": false
+},
+{
+"name": "大東濕地公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "橘線 大東站 (1號出口旁)",
+"desc": "戶外水上木棧道與高聳黑板樹群，秋冬散步極愜意",
+"visits": [
+"2022-11-29",
+"2022-12-27"
+],
+"needsType": false
+},
+{
+"name": "大樹汙水廠 / 姑山鳳梨工廠",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "自然環境 / 歷史產業",
+"access": "高雄大樹區 (專車約 35 分)",
+"desc": "戶外水資源淨化濕地漫步，探訪大樹鳳梨罐頭產業文史",
+"note": "需要確認：有些日期是推算的：2020-06-02",
+"visits": [
+"2020-06-02"
+],
+"needsType": false
+},
+{
+"name": "宏裕行花枝丸館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄前鎮漁港 (專車約 25 分)",
+"desc": "全室內觀光工廠，超低溫冷凍庫體驗與手作花枝丸 DIY",
+"visits": [
+"2020-12-29"
+],
+"needsType": false
+},
+{
+"name": "富樂夢觀光工廠",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "紅線 南岡山站 (轉接駁短程)",
+"desc": "全室內無毒環保文具製程導覽與手作 DIY",
+"visits": [],
+"needsType": false
+},
+{
+"name": "左新圖書館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "紅線 生態園區站 (步行 3 分)",
+"desc": "出站即達，社區型安靜閱讀自習與主題書展",
+"note": "需要確認：有些日期是推算的：2019-03-12、2019-06-11、2019-09-10、2019-12-10、2020-06-09",
+"visits": [
+"2018-11-20",
+"2019-03-12",
+"2019-06-11",
+"2019-09-10",
+"2019-12-10",
+"2020-06-09",
+"2020-11-17",
+"2021-02-23",
+"2021-03-23",
+"2021-04-27",
+"2021-05-18",
+"2021-07-20",
+"2021-08-24",
+"2021-09-28",
+"2021-10-26"
+],
+"needsType": false
+},
+{
+"name": "左營舊城、護城河、舊城文化協會",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "高雄左營區 (專車約 15 分)",
+"desc": "攀登石砌古城牆、沿護城河戶外文史健行走讀",
+"visits": [
+"2021-04-13",
+"2021-09-14",
+"2023-12-26",
+"2024-01-09",
+"2026-05-19"
+],
+"needsType": false
+},
+{
+"name": "左營見城館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "高雄左營區 (專車約 15 分)",
+"desc": "全室內高科技 AR/VR 舊城模型與沉浸式歷史光雕秀",
+"visits": [],
+"needsType": false
+},
+{
+"name": "左營高鐵站",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "紅線 左營站 (直通)",
+"desc": "三鐵共構室內公共空間，現代交通樞紐觀摩",
+"visits": [
+"2019-02-19"
+],
+"needsType": false
+},
+{
+"name": "弘暘重車",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "高雄近郊 (專車約 20 分)",
+"desc": "重型機車機械構造認識、戶外動態騎行安全展示與職探",
+"visits": [],
+"needsType": false
+},
+{
+"name": "彪琥台灣鞋故事館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄三民區 (專車約 15 分)",
+"desc": "全室內製鞋產線導覽、3D 腳模足部健康科技掃描",
+"note": "需要確認：有些日期是推算的：2020-06-16",
+"visits": [
+"2020-06-16"
+],
+"needsType": false
+},
+{
+"name": "志斌豆瓣醬",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "高雄岡山區 (專車約 20 分)",
+"desc": "戶外數百口醬缸發酵場導覽，秋冬攪缸拌醬不日曬中暑",
+"visits": [
+"2021-03-30"
+],
+"needsType": false
+},
+{
+"name": "打狗文史再興會社",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 哈瑪星站 (步行 5 分)",
+"desc": "哈瑪星老街廓散步導覽、在地木造街屋文史走讀",
+"visits": [
+"2021-10-05"
+],
+"needsType": false
+},
+{
+"name": "打狗英國領事館 (文化園區)",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 哈瑪星站 (步行12分+階梯)",
+"desc": "需攀爬戶外登山步道，秋冬登頂眺望海港視野遼闊",
+"visits": [
+"2021-12-07",
+"2021-12-21"
+],
+"needsType": false
+},
+{
+"name": "旗山碾米廠",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "高雄旗山區 (專車約 40 分)",
+"desc": "百年木造碾米古蹟機具，串聯旗山老街建築戶外走讀",
+"visits": [
+"2022-05-31",
+"2022-06-28",
+"2022-08-30",
+"2022-10-04"
+],
+"needsType": false
+},
+{
+"name": "昱禾樂生態有機農場",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "高雄大樹區 (專車約 35 分)",
+"desc": "有機泥土觸摸、戶外田間農作物觀察與生態堆肥實作",
+"visits": [],
+"needsType": false
+},
+{
+"name": "木育森林 Wooderful Life",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "輕軌 駁二大義站 (步行 3 分)",
+"desc": "駁二室內原木遊樂互動空間，寓教於樂",
+"visits": [],
+"needsType": false
+},
+{
+"name": "柏劭音樂工作室 / 美髮沙龍",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄市區 (專車約 20 分)",
+"desc": "錄音編曲設備操作觀摩、美髮造型技藝室內職人探索",
+"note": "需要確認：有些日期是推算的：2019-12-31",
+"visits": [
+"2019-12-31"
+],
+"needsType": false
+},
+{
+"name": "楠梓監理所",
+"type": "mixed",
+"transport": "專車",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "高雄楠梓區 (專車約 10 分)",
+"desc": "交通法規宣導、大型車內輪差與視野死角室內戶外教學",
+"note": "需要確認：有些日期是推算的：2020-09-08",
+"visits": [
+"2020-09-08",
+"2023-05-23",
+"2023-06-06"
+],
+"needsType": false
+},
+{
+"name": "楠梓種苗場 / MC 多肉園",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生涯探索 / 綠色產業",
+"access": "高雄楠梓 / 仁武 (專車 15 分)",
+"desc": "大型溫室與戶外花卉多肉盆栽認識、換盆園藝手作體驗",
+"visits": [],
+"needsType": false
+},
+{
+"name": "橋頭區公所",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "法治、公民與政府機構",
+"access": "紅線 橋頭火車站 (步行 6 分)",
+"desc": "地方基層行政機關，適合結合老街文史步行路線",
+"visits": [],
+"needsType": false
+},
+{
+"name": "橋頭糖廠",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "紅線 橋頭糖廠站 (出站即達)",
+"desc": "佔地廣大，秋冬騎單車、漫步製糖老廠區極為舒適",
+"note": "需要確認：有些日期是推算的：2019-11-26",
+"visits": [
+"2018-08-21",
+"2019-11-26",
+"2024-03-26",
+"2024-04-09"
+],
+"needsType": false
+},
+{
+"name": "洲仔濕地公園 / 援中港濕地",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "高雄左營 / 楠梓 (專車 15 分)",
+"desc": "秋冬候鳥度冬季節，戶外水鳥賞鳥亭解說與紅樹林踏查",
+"note": "需要確認：有些日期是推算的：2019-05-21",
+"visits": [
+"2019-05-21",
+"2022-06-21",
+"2022-07-05"
+],
+"needsType": false
+},
+{
+"name": "活力得中山脊椎外科醫院",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "自然科學 / 生涯探索",
+"access": "高雄左營區 (專車約 15 分)",
+"desc": "專業骨科脊椎醫療機構，認識人體骨骼與醫師職探",
+"note": "需要確認：有些日期是推算的：2019-10-01",
+"visits": [
+"2019-10-01"
+],
+"needsType": false
+},
+{
+"name": "濟義園藝展示場 / 《明春》造景",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生涯探索 / 綠色產業",
+"access": "高雄燕巢 / 橋頭 (專車 10-15分)",
+"desc": "戶外廣闊苗圃巡禮、大型景觀盆栽樹木修剪造景觀摩",
+"note": "需要確認：有些日期是推算的：2020-07-07",
+"visits": [
+"2020-07-07",
+"2021-09-07"
+],
+"needsType": false
+},
+{
+"name": "燕巢動物保護關愛園區",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "社會服務與生命教育",
+"access": "高雄燕巢深山 (專車約 25 分)",
+"desc": "山區大型戶外收容園區，戶外與收容犬互動與生命教育",
+"note": "需要確認：有些日期是推算的：2019-11-12",
+"visits": [
+"2019-11-12",
+"2025-12-30"
+],
+"needsType": false
+},
+{
+"name": "特教中心 / 輔具中心 / 新住民會館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "社會服務與生命教育",
+"access": "高雄各區 (專車約 15-25 分)",
+"desc": "同理心輔具身障體驗、多元文化手作互動全室內進行",
+"visits": [
+"2025-09-23"
+],
+"needsType": false
+},
+{
+"name": "珍芳烏魚子見學工廠",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄前鎮區 (專車約 25 分)",
+"desc": "全國首座烏魚子工廠，室內微型製程導覽與炙燒 DIY",
+"visits": [
+"2020-10-06",
+"2026-11-24"
+],
+"needsType": false
+},
+{
+"name": "生態園區 (原生綠帶周邊)",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 生態園區站 (周邊綠帶)",
+"desc": "捷運出站串連社區水綠廊道，戶外生態探索",
+"visits": [],
+"needsType": false
+},
+{
+"name": "田寮月世界",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "高雄田寮區 (專車約 30 分)",
+"desc": "惡地地質戶外健行步道，盛夏極熱，秋冬走訪氣候最佳",
+"visits": [],
+"needsType": false
+},
+{
+"name": "白屋藝術村（週二公休)",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "紅線 橋頭糖廠站 (步行 5 分)",
+"desc": "糖廠園區內戶外森林藝術美學與手作共融空間",
+"visits": [
+"2024-02-27",
+"2024-03-12"
+],
+"needsType": false
+},
+{
+"name": "社會服務機構 (張老師/食物銀行等)",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "社會服務與生命教育",
+"access": "高雄各區 (專車約 15-25 分)",
+"desc": "食物銀行物資整理分類、盲人重建院等室內志工體驗",
+"visits": [
+"2018-12-11",
+"2021-11-16",
+"2022-01-18",
+"2023-09-05",
+"2023-10-03",
+"2025-12-09"
+],
+"needsType": false
+},
+{
+"name": "禾光牧場 / 高雄同學農場",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "高雄路竹 / 燕巢 (專車 20 分)",
+"desc": "戶外牧草割草、餵小羊喝奶與農場大地奔跑體驗",
+"note": "需要確認：有些日期是推算的：2019-08-27",
+"visits": [
+"2019-08-27"
+],
+"needsType": false
+},
+{
+"name": "約客厚禮築夢手創館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "台中后里區 (專車約 120 分)",
+"desc": "童話主題造景與木質手作 DIY 體驗，全館冷氣開放",
+"visits": [],
+"needsType": false
+},
+{
+"name": "美濃白玉蘿蔔採收",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "高雄美濃區 (專車約 50 分)",
+"desc": "秋冬季節限定（11-12月），下田拔蘿蔔農事體驗",
+"visits": [
+"2018-11-27"
+],
+"needsType": false
+},
+{
+"name": "臺南奇美博物館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "台南市仁德區 (專車約 35 分)",
+"desc": "世界級西洋藝術、樂器、兵器與標本，全館冷氣完善",
+"note": "需要確認：有些日期是推算的：2019-03-19",
+"visits": [
+"2019-03-19"
+],
+"needsType": false
+},
+{
+"name": "臺灣橋頭地方檢察署",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "高雄橋頭新市鎮 (專車 10 分)",
+"desc": "法庭設備模擬、偵查庭法治宣導與反毒教育全室內",
+"note": "需要確認：有些日期是推算的：2019-03-26",
+"visits": [
+"2019-03-26"
+],
+"needsType": false
+},
+{
+"name": "臺灣滷味博物館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄岡山本洲工業區 (專車 20 分)",
+"desc": "全室內冷氣廠區，食品衛生冷鏈、鐵蛋滷味製作體驗",
+"visits": [
+"2019-01-08",
+"2026-09-29"
+],
+"needsType": false
+},
+{
+"name": "臺灣高雄地方法院",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "高雄前金區 (專車約 25 分)",
+"desc": "公民法庭旁聽與模擬法庭實作，司法教育室內導覽",
+"visits": [
+"2023-12-26",
+"2024-01-02",
+"2025-12-23"
+],
+"needsType": false
+},
+{
+"name": "興達火力發電廠",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "自然科學、能源與環境",
+"access": "高雄永安區 (專車約 30 分)",
+"desc": "海邊濱海大型能源發電廠與減碳能源轉型戶外踏查",
+"visits": [
+"2019-04-16"
+],
+"needsType": false
+},
+{
+"name": "舊事倉庫",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "輕軌 駁二大義站 (步行 3 分)",
+"desc": "駁二室內文史歷史展覽與文創匯聚",
+"visits": [],
+"needsType": false
+},
+{
+"name": "舊打狗驛故事館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線/輕軌 哈瑪星站 (步行 1 分)",
+"desc": "緊鄰出口，室內鐵道文史與車票印製文物展示",
+"visits": [],
+"needsType": false
+},
+{
+"name": "舊鐵橋濕地生態公園 / 三和瓦窯",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態 / 歷史古蹟",
+"access": "高雄大樹區 (專車約 35 分)",
+"desc": "百年鐵橋天空步道漫步、大草坪奔跑與傳統紅磚窯手作",
+"note": "需要確認：有些日期是推算的：2019-09-17",
+"visits": [
+"2019-09-17"
+],
+"needsType": false
+},
+{
+"name": "萬國通路創意觀光工廠",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "台南歸仁區 (專車約 30 分)",
+"desc": "世界級行李箱大廠，沉浸式科技互動影音與太空艙展區",
+"visits": [],
+"needsType": false
+},
+{
+"name": "衛武營國家藝術文化中心",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "橘線 衛武營站 (6號出口直通)",
+"desc": "捷運地下連通道直達室內藝術展區，遮陽滿分",
+"note": "需要確認：有些日期是推算的：2021-04-06",
+"visits": [
+"2021-04-06",
+"2024-05-28",
+"2024-07-02"
+],
+"needsType": false
+},
+{
+"name": "袋寶觀光工場",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "高雄前鎮區 (專車約 20 分)",
+"desc": "全台首座袋包主題館，室內皮革認識與手作零錢包 DIY",
+"note": "需要確認：有些日期是推算的：2019-06-18",
+"visits": [
+"2019-06-18",
+"2026-09-01"
+],
+"needsType": false
+},
+{
+"name": "財政部關務署高雄關",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "高雄鼓山區 (專車約 25 分)",
+"desc": "海關緝私歷史、海運進出口通關流程室內簡報解說",
+"visits": [
+"2020-10-13",
+"2024-02-27",
+"2024-03-12",
+"2025-09-09"
+],
+"needsType": false
+},
+{
+"name": "逍遙園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 信義國小站 (步行 3 分)",
+"desc": "日治別邸古蹟與日式戶外枯山水庭園，秋冬氣候和煦",
+"visits": [
+"2024-05-21",
+"2024-06-04"
+],
+"needsType": false
+},
+{
+"name": "采輯館 / 詩舒曼蠶絲文化園區",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "藝術 / 產業文創",
+"access": "高雄鳥松 / 前鎮 (專車 20 分)",
+"desc": "絲綢工藝文化解說、室內蠶絲歷史文創導覽",
+"visits": [
+"2023-09-26",
+"2023-10-17",
+"2025-08-26"
+],
+"needsType": false
+},
+{
+"name": "金獅湖蝴蝶園",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "高雄三民區 (專車約 20 分)",
+"desc": "大型戶外網室蝴蝶花園，涼爽氣候蝴蝶展翅翩翩",
+"visits": [],
+"needsType": false
+},
+{
+"name": "金馬賓館當代美術館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "輕軌 壽山公園站 (步行 3 分)",
+"desc": "軍事驛站活化之當代藝術冷氣展館，動線舒適",
+"visits": [
+"2020-08-18"
+],
+"needsType": false
+},
+{
+"name": "阿公店水庫",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "高雄燕巢區 (專車約 20 分)",
+"desc": "環水庫自行車步道與壩頂長堤漫步，秋冬健行涼爽舒適",
+"visits": [
+"2020-10-20"
+],
+"needsType": false
+},
+{
+"name": "青埔溝童玩生態公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 青埔站 (步行 8 分)",
+"desc": "戶外水圳、生態濕地池與傳統童玩設施漫遊",
+"visits": [],
+"needsType": false
+},
+{
+"name": "馬玉山紅頂穀創",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "職探、產業與在地經濟",
+"access": "輕軌 新上國小 / 紅線 凹子底",
+"desc": "步行 8-10 分，全室內穀物食品觀光工廠與手作",
+"visits": [
+"2020-05-19",
+"2026-06-30"
+],
+"needsType": false
+},
+{
+"name": "高醫校史館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "高雄三民區 (專車約 20 分)",
+"desc": "台灣醫學人文與熱帶醫學歷史全室內文物收藏",
+"visits": [
+"2023-03-07",
+"2023-03-28"
+],
+"needsType": false
+},
+{
+"name": "高雄公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 高雄國際機場站 (出站即達)",
+"desc": "小港區大型戶外綠地公園，適合開闊戶外團康活動",
+"visits": [
+"2022-05-24",
+"2022-06-14",
+"2022-10-11"
+],
+"needsType": false
+},
+{
+"name": "高雄國際航空站",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "紅線 高雄國際機場站 (地下直通)",
+"desc": "全室內冷氣、地下連通無曝曬，航空出入境運作",
+"visits": [
+"2018-12-25",
+"2025-10-21"
+],
+"needsType": false
+},
+{
+"name": "高雄市交通局智慧運輸中心",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "橘線 市議會站 (步行 5 分)",
+"desc": "市府合署大樓內，全室內智慧交控大螢幕展示",
+"visits": [
+"2019-06-04"
+],
+"needsType": false
+},
+{
+"name": "高雄市勞工博物館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "社會服務與生命教育",
+"access": "橘線 市議會(舊址)站 (步行 5 分)",
+"desc": "愛河畔全室內展館，常設展動線集中避暑",
+"visits": [
+"2023-05-30",
+"2023-06-27"
+],
+"needsType": false
+},
+{
+"name": "高雄市皮影戲館",
+"type": "indoor",
+"transport": "專車",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "高雄岡山區 (專車約 15 分)",
+"desc": "全台唯一皮影戲專門館，室內雕偶展示與操偶光影互動",
+"note": "需要確認：有些日期是推算的：2019-07-16、2019-10-15",
+"visits": [
+"2019-07-16",
+"2019-10-15",
+"2022-12-20",
+"2023-01-03",
+"2026-04-14"
+],
+"needsType": false
+},
+{
+"name": "高雄市立圖書館總館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "紅線 三多商圈 / 輕軌 展覽館站",
+"desc": "步行約 5 分，綠建築冷氣全棟圖書閱讀場域",
+"note": "需要確認：有些日期是推算的：2019-04-23、2019-05-14、2019-08-13、2019-10-08、2020-07-14、2025-08-19、2025-11-18",
+"visits": [
+"2018-10-16",
+"2019-02-12",
+"2019-04-23",
+"2019-05-14",
+"2019-08-13",
+"2019-10-08",
+"2019-11-05",
+"2020-07-14",
+"2020-11-17",
+"2021-02-23",
+"2021-03-23",
+"2021-04-27",
+"2021-05-18",
+"2021-07-20",
+"2021-08-24",
+"2021-09-28",
+"2021-10-26",
+"2021-11-16",
+"2021-12-14",
+"2022-01-18",
+"2022-05-17",
+"2022-06-14",
+"2022-07-12",
+"2022-08-23",
+"2022-09-20",
+"2022-10-18",
+"2022-11-15",
+"2022-12-13",
+"2023-01-10",
+"2023-02-14",
+"2023-03-14",
+"2023-04-18",
+"2023-05-16",
+"2023-06-13",
+"2023-07-11",
+"2023-08-22",
+"2023-09-19",
+"2023-10-24",
+"2023-11-21",
+"2023-12-19",
+"2024-01-16",
+"2024-02-20",
+"2024-03-19",
+"2024-04-16",
+"2024-05-14",
+"2024-06-11",
+"2024-07-09",
+"2025-08-19",
+"2025-09-16",
+"2025-10-14",
+"2025-11-18",
+"2025-12-16",
+"2026-03-24",
+"2026-06-02",
+"2026-07-07",
+"2026-08-25",
+"2026-09-22",
+"2026-10-20",
+"2026-11-17"
+],
+"needsType": false
+},
+{
+"name": "高雄市立歷史博物館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 市議會(舊址)站 (步行 8 分)",
+"desc": "市定古蹟全室內展廳，高雄發展史沉浸學習",
+"visits": [
+"2021-01-12"
+],
+"needsType": false
+},
+{
+"name": "高雄市立美術館 / 兒童美術館",
+"type": "mixed",
+"transport": "捷運",
+"season": "winter",
+"theme": "藝術、審美與人文探索",
+"access": "輕軌 美術館站 / 內惟藝術中心",
+"desc": "戶外廣大雕塑公園與兒童親水沙坑草坡，秋冬最宜",
+"note": "需要確認：有些日期是推算的：2020-06-30",
+"visits": [
+"2018-10-02",
+"2018-12-04",
+"2020-06-30",
+"2021-10-12",
+"2022-05-24",
+"2022-06-07",
+"2022-11-22",
+"2024-03-05",
+"2024-04-02",
+"2026-09-08"
+],
+"needsType": false
+},
+{
+"name": "高雄捷運南機廠 / 前鎮機廠",
+"type": "mixed",
+"transport": "捷運",
+"season": "winter",
+"theme": "職探、產業與在地經濟",
+"access": "紅線 草衙站 / 輕軌 機廠站",
+"desc": "需深入調度廠與戶外軌道維修場域，秋冬走動不炎熱",
+"visits": [
+"2022-11-29",
+"2022-12-27",
+"2024-03-26",
+"2024-04-09"
+],
+"needsType": false
+},
+{
+"name": "高雄武德殿",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 西子灣站 (步行 10 分)",
+"desc": "登山小坡階梯與日治武道場戶外老榕樹巡禮",
+"visits": [],
+"needsType": false
+},
+{
+"name": "高雄流行音樂中心 (室內展區)",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "藝術、審美與人文探索",
+"access": "輕軌 真愛碼頭/光榮碼頭站",
+"desc": "音樂常設展音訊體驗，室內展廳冷氣舒適",
+"note": "需要確認：有些日期是推算的：2020-06-23",
+"visits": [
+"2020-06-23",
+"2024-05-28",
+"2024-07-02"
+],
+"needsType": false
+},
+{
+"name": "高雄火車站 (含鐵路展示館)",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "紅線 高雄車站 (地下直通)",
+"desc": "新站體地下化展示，全室內吹冷氣避雨避暑",
+"visits": [
+"2018-11-06",
+"2024-05-21",
+"2024-06-18",
+"2025-09-30"
+],
+"needsType": false
+},
+{
+"name": "高雄郵局 / 郵政博物館",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治/歷史文化",
+"access": "橘線 美麗島站 (6號出口步行 1 分)",
+"desc": "出站即達，室內郵政歷史與集郵互動體驗",
+"visits": [
+"2018-09-11",
+"2021-12-28",
+"2022-01-11",
+"2023-11-28"
+],
+"needsType": false
+},
+{
+"name": "高雄都會公園",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "紅線 都會公園站 (4號出口直達)",
+"desc": "廣大森林綠地、林蔭步道與生態池，秋冬野餐健走",
+"note": "需要確認：有些日期是推算的：2019-05-28",
+"visits": [
+"2019-05-28",
+"2021-09-14",
+"2022-07-05",
+"2022-09-13",
+"2024-03-05",
+"2024-04-02"
+],
+"needsType": false
+},
+{
+"name": "高雄高等行政法院",
+"type": "indoor",
+"transport": "捷運",
+"season": "summer",
+"theme": "法治、公民與政府機構",
+"access": "橘線 衛武營站 (步行 7 分)",
+"desc": "公務司法室內空間，公民法治與審判流程觀摩",
+"visits": [
+"2020-12-15"
+],
+"needsType": false
+},
+{
+"name": "鳥松濕地公園 / 永安濕地",
+"type": "outdoor",
+"transport": "專車",
+"season": "winter",
+"theme": "生態與水資源保育",
+"access": "高雄鳥松 / 永安 (專車 25 分)",
+"desc": "戶外埤塘環湖棧道，秋冬賞水鳥與鹽田濕地生態導覽",
+"visits": [
+"2021-08-31",
+"2023-05-30",
+"2023-06-27"
+],
+"needsType": false
+},
+{
+"name": "鳳儀書院",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 鳳山站 (步行 8 分)",
+"desc": "清代書院古蹟，戶外中庭生動Q版公仔重現考棚歷史",
+"visits": [
+"2020-05-12",
+"2024-06-04",
+"2024-06-18",
+"2026-02-24"
+],
+"needsType": false
+},
+{
+"name": "鳳山海軍明德訓練班",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 大東站 (步行 10-12 分)",
+"desc": "軍事古蹟禁閉室與大校場，戶外走動空間大",
+"visits": [
+"2021-03-09"
+],
+"needsType": false
+},
+{
+"name": "黃埔新村",
+"type": "outdoor",
+"transport": "捷運",
+"season": "winter",
+"theme": "歷史、古蹟與文化傳承",
+"access": "橘線 大東站 (步行 10-12 分)",
+"desc": "全台初代眷村聚落，巷弄穿梭踏查與老屋活化參訪",
+"visits": [],
+"needsType": false
+},
+{
+"name": "中區資源回收廠",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2023-05-23",
+"2023-06-06"
+],
+"needsType": true
+},
+{
+"name": "再生水模型廠",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2019-11-19",
+"visits": [
+"2019-11-19",
+"2022-12-20"
+],
+"needsType": true
+},
+{
+"name": "博正兒童發展中心",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2021-03-16"
+],
+"needsType": true
+},
+{
+"name": "原住民主題公園",
+"type": "outdoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2023-08-29",
+"2023-09-12"
+],
+"needsType": true
+},
+{
+"name": "台弟紡織",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2019-12-31",
+"visits": [
+"2019-12-31"
+],
+"needsType": true
+},
+{
+"name": "台電南部發電廠",
+"type": "mixed",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2021-01-19"
+],
+"needsType": true
+},
+{
+"name": "和春護理之家",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2019-12-24",
+"visits": [
+"2019-12-24"
+],
+"needsType": true
+},
+{
+"name": "國立臺灣歷史博物館",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2026-10-30"
+],
+"needsType": true
+},
+{
+"name": "奇美食品幸福工廠",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2026-10-30"
+],
+"needsType": true
+},
+{
+"name": "岡山垃圾焚化廠",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2026-09-15"
+],
+"needsType": true
+},
+{
+"name": "左營軍區故事館",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2019-08-20",
+"visits": [
+"2019-08-20",
+"2026-05-26"
+],
+"needsType": true
+},
+{
+"name": "楠梓污水處理廠",
+"type": "mixed",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2019-02-26",
+"2026-03-03",
+"2026-04-07"
+],
+"needsType": true
+},
+{
+"name": "消防局（楠梓分隊）",
+"type": "mixed",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2018-08-28",
+"2018-11-13",
+"2020-12-08",
+"2022-09-27",
+"2023-02-21"
+],
+"needsType": true
+},
+{
+"name": "自然史教育館",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2022-01-04"
+],
+"needsType": true
+},
+{
+"name": "航空教育展示館",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2021-01-05",
+"2026-03-31"
+],
+"needsType": true
+},
+{
+"name": "蚵仔寮漁市",
+"type": "outdoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2019-12-03",
+"visits": [
+"2019-12-03"
+],
+"needsType": true
+},
+{
+"name": "警察局（派出所）",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2018-09-25",
+"2026-10-13"
+],
+"needsType": true
+},
+{
+"name": "高雄市天文教育館",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2020-11-24",
+"2025-12-02"
+],
+"needsType": true
+},
+{
+"name": "高雄市客家文化園區",
+"type": "mixed",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2021-04-20",
+"visits": [
+"2021-04-20"
+],
+"needsType": true
+},
+{
+"name": "高雄市政府毒品防制局",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2023-12-12"
+],
+"needsType": true
+},
+{
+"name": "高雄市政府環境保護局",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）；有些日期是推算的：2019-12-17",
+"visits": [
+"2019-12-17"
+],
+"needsType": true
+},
+{
+"name": "高雄市立特殊學校",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2019-04-02"
+],
+"needsType": true
+},
+{
+"name": "高雄市腦性麻痺服務協會",
+"type": "indoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2020-12-01"
+],
+"needsType": true
+},
+{
+"name": "高雄氣象站",
+"type": "mixed",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2019-03-05"
+],
+"needsType": true
+},
+{
+"name": "高雄流浪動物之家",
+"type": "mixed",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2018-09-18"
+],
+"needsType": true
+},
+{
+"name": "鳳山熱帶園藝試驗分所",
+"type": "outdoor",
+"note": "需要確認：室內外是我判斷的（Word 檔沒有這個地點）",
+"visits": [
+"2021-12-07",
+"2021-12-14",
+"2022-12-06",
+"2023-01-03"
+],
+"needsType": true
+}
+]
+}
