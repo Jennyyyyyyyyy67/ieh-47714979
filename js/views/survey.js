@@ -24,8 +24,8 @@ export function isPerfect(r) {
 }
 /** 題目類型：大孩子的問卷分「老師出題」和「自出題」 */
 export const kindOf = (f, c) => (f.qkind || {})[c] || 'teacher';
-/** 這份問卷用不用 AI：大孩子的題目和答案都跟當天踏查有關，AI 不知道，預設老師自己批改 */
-export const noAIFor = (f) => f.noAI ?? f.band === '大孩子';
+/** 大孩子問卷一律不用 AI：題目和答案都跟當天踏查有關，AI 不知道，全部由老師自己批改 */
+export const noAIFor = (f) => f.band === '大孩子';
 /** 這一題由老師自己批改：學生自出題，或這份不用 AI 而且沒填正確答案的題目 */
 export const manualCol = (f, c) => kindOf(f, c) === 'self' || (noAIFor(f) && !(f.keys[c] || '').trim());
 const guessKind = (header) => (/自行編題|編題|自己出|自出|自訂題|出一題|問\s*[+＋]\s*答/.test(header) ? 'self' : 'teacher');
@@ -384,8 +384,6 @@ export async function renderSurvey(root, ctx) {
       keysBox.addEventListener('toggle', () => { f.keysOpen = keysBox.open; });
       const aiBtn = el('button', { class: 'btn primary' }, '🤖 用 AI 批改');
       const aiMsg = el('div');
-      const noAICb = el('input', { type: 'checkbox', checked: noAIFor(f) });
-      noAICb.addEventListener('change', () => { f.noAI = noAICb.checked; f.aiChecked = false; draw(); });
       aiBtn.addEventListener('click', async () => {
         if (!ctx.settings?.geminiKey) { aiMsg.replaceChildren(el('div', { class: 'notice danger' }, '還沒設定 Gemini 鑰匙，請先到「⚙️ 設定」。')); return; }
         const done = spinnerButton(aiBtn, 'AI 批改中…');
@@ -426,7 +424,7 @@ export async function renderSurvey(root, ctx) {
         el('option', { value: '' }, '（請選）'),
         el('option', { value: '小小孩', selected: f.band === '小小孩' }, '小小孩'),
         el('option', { value: '大孩子', selected: f.band === '大孩子' }, '大孩子'));
-      bandSel.addEventListener('change', () => { f.band = bandSel.value; draw(); });
+      bandSel.addEventListener('change', () => { f.band = bandSel.value; f.aiChecked = false; draw(); });
       // 🔍 老師核對：AI 改的題目，依 AI 判的結果分組列出學生答案和理由（不列名字，專心看答案）
       // 要老師看的題目：AI 改過的（核對），加上學生自出題（老師自己批改）
       const aiCols = qCols.filter(c => (f.ai || {})[c] || manualCol(f, c));
@@ -483,7 +481,7 @@ export async function renderSurvey(root, ctx) {
           el('div', {}, el('label', {}, 'Google 表單自動算的分數'), sel(f.scoreCol, v => { f.scoreCol = v; }, true)),
         ),
         keysBox,
-        el('label', { class: 'inline' }, noAICb, el('span', {}, '這份不用 AI，老師自己批改（大孩子問卷預設是這樣：題目和答案跟當天踏查有關，AI 不知道）')),
+        noAIFor(f) ? el('div', { class: 'notice warn' }, '👩‍🏫 大孩子問卷不用 AI：題目和答案跟當天踏查有關，AI 不知道，請在下面「老師批改」自己批改。') : null,
         noAIFor(f) ? null : el('div', { class: 'notice ok' }, '🤖 AI 批改：只會送「S1、S2…」代號和答案給 AI，不會送學生名字。AI 也可能看錯，結果要請老師看過。'),
         noAIFor(f) ? null : el('div', { class: 'btns' }, aiBtn),
         aiMsg,

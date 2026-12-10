@@ -672,7 +672,7 @@ await step('問卷檢查：找出未交、遲交、重複、打錯字，並批�
     + '2026/11/18 上午 12:30:00,0 / 1,陳 小華,依顏色,漫畫區\n'
     + '2026/11/17 下午 9:00:00,1 / 1,王小明,中國圖書分類法,兒童區\n'
     + '2026/11/17 下午 9:10:00,1 / 1,林大童,中國圖書分類法,期刊區\n';
-  await page.setInputFiles('input[type=file][accept*=csv]', { name: '3-8年級.csv', mimeType: 'text/csv', buffer: Buffer.from('﻿' + csv) });
+  await page.setInputFiles('input[type=file][accept*=csv]', { name: '問卷回覆.csv', mimeType: 'text/csv', buffer: Buffer.from('﻿' + csv) });
   await page.waitForSelector('text=共 4 筆回覆');
   const sum = await page.textContent('.bubble');
   assert.ok(sum.includes('未交（1）') && sum.includes('・4年級：林大同'), sum);
@@ -681,8 +681,7 @@ await step('問卷檢查：找出未交、遲交、重複、打錯字，並批�
   assert.ok(await page.isVisible('text=林大童'));
   assert.ok(await page.isVisible('text=名字對不到名單'));
   assert.ok(await page.isVisible('td:has-text("表單：1/1")'));
-  // 自己設定正確答案（這份是 3-8 年級＝大孩子，預設老師自己批改；這裡測「填答案自動比對」，先改成可以用 AI）
-  await page.uncheck('label:has-text("這份不用 AI") input');
+  // 自己設定正確答案：填了答案的題目會自動比對（不是 AI）
   await page.click('text=設定正確答案');
   await page.fill('input[placeholder*="正確答案"] >> nth=0', '中國圖書分類法');
   await page.press('input[placeholder*="正確答案"] >> nth=0', 'Tab');
@@ -867,7 +866,8 @@ await step('本週名單：切換成 3-8年級老師，上一位的檔案不見�
   // 大孩子：整份不用 AI，老師自己批改
   const before = geminiCalls.length;
   assert.ok(!(await page.isVisible('button:has-text("🤖 用 AI 批改")')), '大孩子問卷不顯示 AI 批改');
-  assert.ok(await page.isChecked('label:has-text("這份不用 AI") input'));
+  assert.ok(await page.isVisible('text=大孩子問卷不用 AI'));
+  assert.ok(!(await page.isVisible('label:has-text("這份不用 AI")')), '不能再切換回 AI');
   const review = page.locator('.output-block:has(h3:has-text("老師批改"))');
   assert.ok((await review.textContent()).includes('不送給 AI'));
   assert.ok(await page.isVisible('text=⭐ 老師出題全對（0 人）'));
