@@ -840,6 +840,16 @@ await step('批改老師：AI 批改簡答題（不送學生名字）、可略�
 await step('本週名單：1-2年級老師存全對名單', async () => {
   await page.waitForSelector('text=⭐ 全對的學生（2 人）');
   assert.equal(await page.inputValue('select >> nth=-1'), '小小孩', '從檔名自動判斷是小小孩');
+  // AI 改過的題目，老師還沒核對 → 不能存
+  await page.click('text=💾 把全對名單存進本週名單');
+  await page.waitForSelector('text=AI 批改的題目還沒核對');
+  // 核對區：依 AI 判的結果分組，看得到學生答案和 AI 的理由（手機也看得到，不用滑鼠移上去）
+  const review = page.locator('.output-block:has(h3:has-text("老師核對 AI 的批改"))');
+  const rt = await review.textContent();
+  assert.ok(rt.includes('用分類號排') && rt.includes('依顏色排') && rt.includes('AI：'), rt);
+  assert.ok(rt.includes('✏️ 老師改過'), '老師改過的要標出來');
+  assert.ok(!/小美|小明|小華/.test(rt), '核對區只看答案，不列名字');
+  await review.locator('label:has-text("我已經看過 AI 的批改")').click();
   await page.click('text=💾 把全對名單存進本週名單');
   await page.waitForSelector('text=已存進本週名單：小小孩全對 2 人');
 });
@@ -856,8 +866,16 @@ await step('本週名單：切換成 3-8年級老師，上一位的檔案不見�
   const before = geminiCalls.length;
   await page.click('button:has-text("🤖 用 AI 批改")');
   await page.waitForSelector('text=⭐ 老師出題全對（1 人）');
-  assert.ok(geminiCalls.slice(before).some(c => c.text.includes('自己出題、自己回答')), '自出題用專用的批改規則');
-  assert.ok(await page.isVisible('text=⭐ 自出題全對（1 人）'));
+  const sent = geminiCalls.slice(before);
+  assert.ok(!sent.some(c => c.text.includes('問：書用什麼排') || c.text.includes('自己出題、自己回答')), '學生自出題不能送給 AI：' + JSON.stringify(sent.map(c => c.text.slice(-200))));
+  assert.equal(sent.length, 1, '只送老師出題那一題');
+  // 自出題：一開始都是「請老師判斷」，老師點了才算
+  assert.ok(await page.isVisible('text=⭐ 自出題全對（0 人）'));
+  const review = page.locator('.output-block:has(h3:has-text("老師核對 AI 的批改"))');
+  assert.ok((await review.textContent()).includes('學生自出題不送給 AI'));
+  await review.locator('.review-row', { hasText: '答：分類號' }).locator('button.mark').click();
+  await page.waitForSelector('text=⭐ 自出題全對（1 人）');
+  await page.click('label:has-text("我已經看過 AI 的批改")');
   await page.click('text=💾 把全對名單存進本週名單');
   await page.waitForSelector('text=已存進本週名單：老師出題全對 1 人、自出題全對 1 人');
 });

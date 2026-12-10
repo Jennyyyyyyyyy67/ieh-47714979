@@ -155,7 +155,7 @@ const sameAnswer = (a, b) => {
 export function gradedCols(file) {
   return Object.keys(file.keys).map(Number)
     .filter(i => !(file.skip || {})[i])
-    .filter(i => (file.keys[i] || '').trim() || (file.ai || {})[i]);
+    .filter(i => (file.keys[i] || '').trim() || (file.ai || {})[i] || kindOf(file, i) === 'self');
 }
 
 /** 批改一份問卷，回傳每位學生的結果 */
@@ -171,6 +171,7 @@ export function gradeFile(file, deadline) {
       const answer = String(st.r[c] || '').trim();
       let verdict, reason = '';
       if (!answer) verdict = '未作答';
+      else if (kindOf(file, c) === 'self') { verdict = '無法判斷'; reason = '請老師判斷（學生自出題：AI 不知道當天踏查的內容，不送給 AI）'; }
       else if (ai[c]?.[st.key]) ({ verdict, reason } = ai[c][st.key]);
       else verdict = sameAnswer(answer, keys[c]) ? '對' : '錯';
       if (overrides[`${st.key}|${c}`]) { verdict = overrides[`${st.key}|${c}`]; reason = '老師改過'; }
@@ -198,7 +199,8 @@ export function gradeFile(file, deadline) {
 /** 用 AI 批改：每題分批送出，只送代號和答案 */
 export async function aiGradeFile(file, { apiKey, model, gradeBand, onProgress }) {
   const students = latestByStudent(file);
-  const cols = Object.keys(file.keys).map(Number).filter(i => !(file.skip || {})[i]);
+  // 學生自出題不送給 AI：題目和答案都跟當天踏查有關，AI 不知道，交給老師批改
+  const cols = Object.keys(file.keys).map(Number).filter(i => !(file.skip || {})[i] && kindOf(file, i) !== 'self');
   file.ai = file.ai || {};
   const BATCH = 40;
   let done = 0;
@@ -387,7 +389,8 @@ export async function renderSurvey(root, ctx) {
             onProgress: (d, t) => { aiBtn.lastChild.textContent = ` AI 批改中…（${d}/${t}）`; },
           });
           f.overrides = {};
-          ctx.toast('AI 批改完成，請老師看一下 🟡❓ 的地方');
+          f.aiChecked = false;
+          ctx.toast('AI 批改完成，請到「🔍 老師核對」看一下 AI 改得對不對');
         } catch (e) { done(); aiMsg.replaceChildren(el('div', { class: 'notice danger' }, e.message)); return; }
         done();
         draw();
@@ -418,9 +421,39 @@ export async function renderSurvey(root, ctx) {
         el('option', { value: '小小孩', selected: f.band === '小小孩' }, '小小孩'),
         el('option', { value: '大孩子', selected: f.band === '大孩子' }, '大孩子'));
       bandSel.addEventListener('change', () => { f.band = bandSel.value; draw(); });
+      // 🔍 老師核對：AI 改的題目，依 AI 判的結果分組列出學生答案和理由（不列名字，專心看答案）
+      // 要老師看的題目：AI 改過的（核對），加上學生自出題（老師自己批改）
+      const aiCols = qCols.filter(c => (f.ai || {})[c] || kindOf(f, c) === 'self');
+      f.reviewOpen = f.reviewOpen || {};
+      const ORDER = ['無法判斷', '部分對', '錯', '對', '未作答'];
+      const reviewQs = aiCols.map(c => {
+        const rows = results.map(r => ({ r, m: r.marks[c] })).filter(x => x.m)
+          .sort((a, b) => ORDER.indexOf(a.m.verdict) - ORDER.indexOf(b.m.verdict) || a.m.answer.localeCompare(b.m.answer, 'zh-Hant'));
+        const count = v => rows.filter(x => x.m.verdict === v).length;
+        const doubt = count('無法判斷') + count('部分對');
+        const isSelf = kindOf(f, c) === 'self';
+        const d = el('details', { open: f.reviewOpen[c] ?? doubt > 0 },
+          el('summary', {}, `${qLabel(qIndex.get(c))} ${isSelf ? '🧒 學生自出題（老師批改）' : ''}${f.headers[c]}　`,
+            el('span', { class: 'muted' }, ['對', '部分對', '錯', '無法判斷'].filter(v => count(v)).map(v => `${VERDICT_ICON[v]} ${count(v)}`).join('　'))),
+          ...rows.map(({ r, m }) => el('div', { class: `review-row${m.reason === '老師改過' ? ' changed' : ''}` },
+            el('button', { class: 'mark', 'aria-label': `改成下一個判斷（現在：${m.verdict}）`, onclick: () => cycle(r, c) }, VERDICT_ICON[m.verdict] || '⬜'),
+            el('div', {}, el('div', {}, m.answer || '（沒寫）'), m.reason ? el('div', { class: 'muted small' }, m.reason === '老師改過' ? '✏️ 老師改過' : isSelf ? '❓ 請老師判斷' : `AI：${m.reason}`) : null))));
+        d.addEventListener('toggle', () => { f.reviewOpen[c] = d.open; });
+        return d;
+      });
+      const checkedCb = el('input', { type: 'checkbox', checked: !!f.aiChecked });
+      checkedCb.addEventListener('change', () => { f.aiChecked = checkedCb.checked; });
+      const reviewBox = aiCols.length ? el('div', { class: 'output-block' },
+        el('h3', {}, '🔍 老師核對 AI 的批改'),
+        aiCols.some(c => kindOf(f, c) === 'self') ? el('div', { class: 'notice warn' }, '🧒 學生自出題不送給 AI（AI 不知道當天踏查的內容），請老師自己批改：點 ❓ 一下變 ✅，再點變 🟡、❌。') : null,
+        el('p', { class: 'muted' }, 'AI 也可能改錯，所以最後要老師看過。每一題的答案依 AI 判的結果分組：❓ 看不懂、🟡 部分對排在最前面，最需要看。覺得 AI 判錯，直接點左邊的符號就能改（✅→🟡→❌→❓）。'),
+        ...reviewQs,
+        el('label', { class: 'inline', style: 'margin-top:10px' }, checkedCb, el('strong', {}, '我已經看過 AI 的批改，判錯的都改好了（自出題也批改好了）')),
+        el('p', { class: 'muted' }, '要打勾，才能把全對名單存進本週名單（全對的孩子會拿到獎勵）。')) : null;
       const savePerfect = el('button', { class: 'btn primary', onclick: async () => {
         if (!f.band) { ctx.toast('請先選這份是小小孩還是大孩子的問卷'); return; }
         if (!results.some(r => r.total || r.formScore)) { ctx.toast('還沒批改：請先按「🤖 用 AI 批改」或填正確答案'); return; }
+        if (aiCols.length && !f.aiChecked) { ctx.toast('AI 批改的題目還沒核對：請先到「🔍 老師核對 AI 的批改」看過並打勾'); reviewBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         const groupOf = new Map(list.map(st => [st.key, st.group]));
         const toNames = rs => rs.map(r => ({ name: r.name, group: groupOf.get(r.key) || '' }));
         if (!isBig) {
@@ -447,6 +480,7 @@ export async function renderSurvey(root, ctx) {
         el('div', { class: 'notice ok' }, '🤖 AI 批改：只會送「S1、S2…」代號和答案給 AI，不會送學生名字。AI 也可能看錯，結果要請老師看過。'),
         el('div', { class: 'btns' }, aiBtn),
         aiMsg,
+        reviewBox,
         el('h3', {}, '每位學生'),
         perQ.length ? el('p', { class: 'muted' }, '✅ 對　🟡 部分對　❌ 錯　❓ AI 看不懂　⬜ 沒寫。覺得 AI 判錯了，直接點那個符號就能改。') : null,
         el('div', { style: 'overflow-x:auto' }, el('table', { class: 'grid' },

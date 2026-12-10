@@ -175,3 +175,6 @@ a.role-card { text-decoration: none; }
 
 .brand { min-width: 0; }
 @media (max-width: 560px) { .theme-btn .txt { display: none; } .theme-btn { padding: 2px 8px; } }
+/* 問卷：老師核對 AI 的批改 */
+.review-row { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: start; border-top: 1px solid var(--line); padding: 6px 0; overflow-wrap: anywhere; }
+.review-row.changed { background: var(--primary-soft); border-radius: 8px; }
