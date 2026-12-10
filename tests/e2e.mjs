@@ -681,7 +681,8 @@ await step('問卷檢查：找出未交、遲交、重複、打錯字，並批�
   assert.ok(await page.isVisible('text=林大童'));
   assert.ok(await page.isVisible('text=名字對不到名單'));
   assert.ok(await page.isVisible('td:has-text("表單：1/1")'));
-  // 自己設定正確答案
+  // 自己設定正確答案（這份是 3-8 年級＝大孩子，預設老師自己批改；這裡測「填答案自動比對」，先改成可以用 AI）
+  await page.uncheck('label:has-text("這份不用 AI") input');
   await page.click('text=設定正確答案');
   await page.fill('input[placeholder*="正確答案"] >> nth=0', '中國圖書分類法');
   await page.press('input[placeholder*="正確答案"] >> nth=0', 'Tab');
@@ -863,19 +864,22 @@ await step('本週名單：切換成 3-8年級老師，上一位的檔案不見�
   await page.setInputFiles('input[type=file][accept*=csv]', { name: '大孩子問卷（4-6年級）.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
   // 「請自己出一題並回答」會自動被判斷成「學生自出題」
   assert.equal(await page.inputValue('select:has(option[value=self]) >> nth=1'), 'self');
+  // 大孩子：整份不用 AI，老師自己批改
   const before = geminiCalls.length;
-  await page.click('button:has-text("🤖 用 AI 批改")');
+  assert.ok(!(await page.isVisible('button:has-text("🤖 用 AI 批改")')), '大孩子問卷不顯示 AI 批改');
+  assert.ok(await page.isChecked('label:has-text("這份不用 AI") input'));
+  const review = page.locator('.output-block:has(h3:has-text("老師批改"))');
+  assert.ok((await review.textContent()).includes('不送給 AI'));
+  assert.ok(await page.isVisible('text=⭐ 老師出題全對（0 人）'));
+  await review.locator('.review-row', { hasText: '用分類號' }).locator('button.mark').click();
   await page.waitForSelector('text=⭐ 老師出題全對（1 人）');
-  const sent = geminiCalls.slice(before);
-  assert.ok(!sent.some(c => c.text.includes('問：書用什麼排') || c.text.includes('自己出題、自己回答')), '學生自出題不能送給 AI：' + JSON.stringify(sent.map(c => c.text.slice(-200))));
-  assert.equal(sent.length, 1, '只送老師出題那一題');
-  // 自出題：一開始都是「請老師判斷」，老師點了才算
-  assert.ok(await page.isVisible('text=⭐ 自出題全對（0 人）'));
-  const review = page.locator('.output-block:has(h3:has-text("老師核對 AI 的批改"))');
-  assert.ok((await review.textContent()).includes('學生自出題不送給 AI'));
   await review.locator('.review-row', { hasText: '答：分類號' }).locator('button.mark').click();
   await page.waitForSelector('text=⭐ 自出題全對（1 人）');
-  await page.click('label:has-text("我已經看過 AI 的批改")');
+  assert.equal(geminiCalls.length, before, '一題都不能送給 AI');
+  // 還沒勾「批改完了」不能存
+  await page.click('text=💾 把全對名單存進本週名單');
+  await page.waitForSelector('text=還沒批改完');
+  await page.click('label:has-text("我已經批改完了")');
   await page.click('text=💾 把全對名單存進本週名單');
   await page.waitForSelector('text=已存進本週名單：老師出題全對 1 人、自出題全對 1 人');
 });
